@@ -6,11 +6,11 @@ Phase 8 prerenders the homepage and all six detail pages, then React activates t
 
 ## GitHub Pages
 
-The [Publish portfolio workflow](https://github.com/hitikapatel33/hitakajpatel/actions/workflows/pages.yml) checks and builds the site on each push to main. Only `dist/` is included in the Pages artifact.
+The [Publish portfolio workflow](https://github.com/hitikapatel33/hitikajpatel/actions/workflows/pages.yml) checks and builds the site on each push to main. Only `dist/` is included in the Pages artifact.
 
-1. In [Settings → Pages](https://github.com/hitikapatel33/hitakajpatel/settings/pages), set the source to **GitHub Actions**.
+1. In [Settings → Pages](https://github.com/hitikapatel33/hitikajpatel/settings/pages), set the source to **GitHub Actions**.
 2. Open **Publish portfolio** in Actions, choose **Run workflow** on `main` and confirm. A build made before Pages activation skips the deployment job.
-3. After deployment, check [the homepage](https://hitikapatel33.github.io/hitakajpatel/), a directly opened case study and the résumé download. Future pushes to main deploy automatically.
+3. After deployment, check [the homepage](https://hitikapatel33.github.io/hitikajpatel/), a directly opened case study and the résumé download. Future pushes to main deploy automatically.
 
 To roll back a change, revert the affected commit on main and check the new deployment.
 
@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open the Vite URL ending in `/hitakajpatel/`. Press Ctrl+C to stop.
+Open the Vite URL ending in `/hitikajpatel/`. Press Ctrl+C to stop.
 
 ## Checks
 

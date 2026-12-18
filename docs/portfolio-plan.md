@@ -81,7 +81,7 @@ Persistent header with a home wordmark, section links, current-section indicatio
 
 - Project routes use `/projects/{slug}/` with slugs `thermal-chamber`, `apex-control`, `cooling-fan` and `shaker-design`. Experience routes use `/experience/quality/` and `/experience/manufacturing/`.
 - Detail pages open with title, context, role and evidence, then optional sections for problem, objectives, requirements, personal contributions, decisions, calculations, drawings, testing, challenges, corrective actions, results and lessons. Use expandable native disclosures for deeper technical material. Include related work and return to originating section with focus restored. Omit unsupported sections.
-- Generate static HTML for each route from the same typed records using Vite and React Router. Hydrate for navigation. Configure a shared base for assets and router, initially `/hitakajpatel/` on project Pages. Build route directories with index files for refresh and direct entry. Support a future custom domain via base and origin settings. Include an accessible 404 and home link.
+- Generate static HTML for each route from the same typed records using Vite and React Router. Hydrate for navigation. Configure a shared base for assets and router, initially `/hitikajpatel/` on project Pages. Build route directories with index files for refresh and direct entry. Support a future custom domain via base and origin settings. Include an accessible 404 and home link.
 
 ## Visual and interaction system
 
