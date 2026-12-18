@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+*.log
+
+# Unreleased photos used only on the local dev server
+/local-photos/

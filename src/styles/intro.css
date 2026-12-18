@@ -1,0 +1,51 @@
+.byline, .intro-actions, .intro-actions a, .study-caption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.portrait {
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+}
+.overview .portrait { width: min(100%, 260px); aspect-ratio: 640 / 848; margin-bottom: 24px; }
+.intro-actions {
+  flex-wrap: wrap;
+  margin-top: 32px;
+  font-weight: 500;
+  font-size: .9375rem;
+}
+.intro-actions a {
+  text-decoration: none;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.intro-actions a:first-child {
+  background: var(--heading);
+  color: var(--canvas);
+  border-color: var(--heading);
+}
+.intro-actions a:hover { background: var(--panel); color: var(--heading); }
+.study-caption { flex-wrap: wrap; row-gap: 4px; }
+.study-caption a { text-decoration: none; }
+.study-caption a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.study button { flex-shrink: 0; }
+@media (max-width: 950px) {
+  .intro-actions { font-size: .875rem; gap: 10px; }
+  .intro-actions a { padding-inline: 12px; gap: 8px; }
+}
+@media (max-width: 370px) {
+  .intro-actions a { padding-inline: 9px; gap: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-actions a { transition: color .2s, background-color .2s; }
+  .intro-actions svg { transition: transform .2s; }
+  .intro-actions a:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+}
+@media (max-width: 767px) {
+  .study .leader text { font-size: 20px; }
+  .specimen .date { text-wrap: balance; }
+}

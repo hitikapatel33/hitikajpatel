@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hitika Patel</title>
+  <style>
+    rect { fill: #263b35 }
+    path { fill: #f5f1e8 }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #d2c0a4 }
+      path { fill: #151c19 }
+    }
+  </style>
+  <rect width="64" height="64" rx="13"/>
+  <!-- The H and P share a stem. Main strokes align to the 16px grid. -->
+  <path fill-rule="evenodd" d="M5 12H19V16H16V29H28V16H24V12H43C63 12 63 37 43 37H36V48H41V52H24V48H28V34H16V48H19V52H5V48H8V16H5ZM36 17V32H42C52 32 52 17 42 17Z"/>
+</svg>

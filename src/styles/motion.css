@@ -1,0 +1,70 @@
+.interactive-figure { min-width: 0; }
+.interactive-figure figcaption { padding-top: 20px; font-size: .9375rem; }
+.interactive-figure fieldset { min-width: 0; }
+.figure-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 10px 14px;
+}
+.figure-options label { position: relative; flex: 1; }
+.figure-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.figure-options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  font-size: .875rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+}
+.figure-options label:hover span { background: var(--panel); }
+.figure-options input:checked + span {
+  color: var(--canvas);
+  background: var(--heading);
+  border-color: var(--heading);
+}
+.figure-options input:focus-visible + span { outline: 2px solid var(--heading); outline-offset: 2px; }
+.interactive-figure figcaption p { min-height: 5.1em; }
+.interactive-figure [data-mode="1"] .disc-0 { transform: translateY(139px); }
+.interactive-figure [data-mode="1"] .disc-2 { transform: translateY(89px); }
+@media (forced-colors: active) {
+  .figure-options input:checked + span { border: 3px solid Highlight; }
+}
+@media (max-width: 450px) {
+  .figure-options span { padding-inline: 4px; font-size: .8125rem; }
+}
+
+@keyframes rotate-fan { to { transform: rotate(1turn); } }
+@keyframes grid-drift { from { background-position: center 0; } to { background-position: center 24px; } }
+@keyframes trace { from { stroke-dasharray: 0 800; } to { stroke-dasharray: 800 800; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: .32s; }
+  ::view-transition-group(root) { animation-duration: .2s; }
+  .figure-options span { transition: background-color .18s, color .18s; }
+  .interactive-figure .stage { transition: stroke-width .25s; }
+  .interactive-figure .disc { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .interactive-figure [data-mode="1"] .rotor { animation: rotate-fan 3.2s linear infinite; }
+  .interactive-figure [data-mode="2"] .rotor { animation: rotate-fan 1.35s linear infinite; }
+  .interactive-figure .coil { animation: trace .48s ease-out; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (pointer: fine) {
+      .gallery .project-drawing, .study > svg {
+        animation: grid-drift linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+}
+.project-media { max-width: 850px; margin: 40px auto 0; }
+.project-media :is(video, img) { width: 100%; height: auto; }
+.project-media summary { cursor: pointer; padding-block: 12px; }
+.project-media details p { white-space: pre-line; }

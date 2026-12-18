@@ -1,0 +1,125 @@
+#projects { padding-block: clamp(52px, 6vw, 88px); border-bottom: 1px solid var(--line); }
+#projects h2 { font-size: clamp(2.125rem, 4vw, 3.25rem); margin-bottom: 40px; }
+.gallery, .case-intro, .case-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px clamp(28px, 4vw, 64px);
+}
+.gallery article { position: relative; display: flex; flex-direction: column; }
+.project-drawing {
+  display: block;
+  width: 100%;
+  background: radial-gradient(circle, var(--line) .65px, transparent 1px) center / 18px 18px, var(--panel);
+  font: 500 16px var(--font-mono);
+}
+.gallery h3, .case-body div h2, .case-study caption {
+  font: 600 clamp(1.75rem, 2.6vw, 2.25rem)/1.1 var(--font-display);
+  color: var(--heading);
+  text-wrap: pretty;
+}
+.gallery a { text-decoration: none; }
+.gallery a::after { content: ''; position: absolute; inset: 0; }
+.gallery a:focus-visible::after { outline: 2px solid currentColor; outline-offset: 6px; }
+.gallery h3 span { font: 400 .7em var(--font-sans); }
+.gallery p, .case-study p { line-height: 1.7; color: var(--body); }
+.project-label { margin: 20px 0 12px; font-size: .8125rem; }
+.project-label::first-letter { text-transform: uppercase; }
+.gallery h3 + p { margin: 16px 0 20px; }
+.gallery .methods { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: .875rem; }
+.methods strong { font-weight: 600; }
+.case-study { padding-top: 32px; }
+.case-study a { font-size: .9375rem; font-weight: 500; text-underline-offset: 4px; }
+.case-intro, .case-body { padding-block: clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.case-intro { align-items: center; }
+.case-intro h1 { font-size: clamp(2.25rem, 4.3vw, 4rem); text-wrap: balance; }
+.case-study figcaption { line-height: 1.5; padding-top: 12px; }
+.case-body { grid-template-columns: 1fr 2fr; color: var(--body); line-height: 1.7; }
+.case-body > div { max-width: 66ch; }
+.case-body aside { font-size: .9375rem; }
+.case-body aside p:last-of-type { margin-bottom: 22px; }
+.case-body h2 { margin-bottom: 14px; }
+.case-body section + section { margin-top: 32px; }
+.case-study table { width: 100%; text-align: left; line-height: 1.6; }
+.case-study caption { text-align: left; margin-block: 36px 24px; }
+.case-study th, .case-study td { padding: 16px; border-bottom: 1px solid var(--line); }
+.case-study th { font-weight: 600; }
+.case-study thead { background: var(--panel); }
+.case-study footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-block: 40px; }
+@media (max-width: 767px) {
+  .gallery, .case-intro, .case-body { grid-template-columns: minmax(0, 1fr); }
+  .case-intro, .case-body { gap: 32px; }
+  .case-study thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .case-study table, .case-study caption, .case-study tbody, .case-study tr, .case-study td, .case-study th { display: block; }
+  .case-study th { background: var(--panel); }
+  .case-study td::before { content: attr(data-label); display: block; font: 500 .8125rem var(--font-mono); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rotor, .disc, .coil, .signal { transition: transform 1s ease-out, stroke-width .45s; }
+  .gallery article:is(:hover,:focus-within) .rotor { transform: rotate(150deg); }
+  .gallery article:is(:hover,:focus-within) .disc-0 { transform: translateY(155px); }
+  .gallery article:is(:hover,:focus-within) .disc-2 { transform: translateY(73px); }
+  .gallery article:is(:hover,:focus-within) .coil { stroke-width: 8; }
+  .gallery article:is(:hover,:focus-within) .signal { stroke-width: 3; }
+}
+
+.engineering-image { min-width: 0; }
+.engineering-image button { display: block; position: relative; width: 100%; cursor: zoom-in; }
+.engineering-image button img { width: 100%; height: auto; }
+.engineering-image button span {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: var(--canvas);
+  color: var(--heading);
+  padding: 2px 9px;
+  font-size: 1.25rem;
+}
+.engineering-image .viewer-bar:first-child { justify-content: space-between; gap: 16px; }
+.engineering-image .viewer-bar a { margin-inline: 8px; font-size: .875rem; }
+.engineering-image figcaption { padding-top: 10px; line-height: 1.5; }
+.case-body aside .engineering-image { margin-top: 32px; }
+.case-body aside .reference-images { margin-block: 0; }
+.reference-images, .thermal-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
+  margin-block: 36px;
+}
+.reference-images:has(> :only-child) { display: block; max-width: 720px; margin-inline: auto; }
+.thermal-analysis { padding-top: 40px; border-bottom: 1px solid var(--line); }
+.thermal-analysis h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); margin-bottom: 16px; }
+.thermal-analysis > p { max-width: 76ch; }
+.thermal-analysis svg { width: 100%; font: 500 17px var(--font-mono); cursor: crosshair; }
+.thermal-analysis .heaterTemp { color: #a2391c; }
+.thermal-analysis .insulation { color: #37724c; }
+.thermal-analysis .shell { color: #225795; }
+[data-theme=dark] .thermal-analysis .heaterTemp { color: #ffad88; }
+[data-theme=dark] .thermal-analysis .insulation { color: #a7da9f; }
+[data-theme=dark] .thermal-analysis .shell { color: #93c4ff; }
+.thermal-analysis dl > div { display: flex; justify-content: space-between; gap: 8px; padding-block: 6px; }
+.thermal-analysis dd { font-family: var(--font-mono); }
+@media (max-width: 850px) {
+  .reference-images, .thermal-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.thermal-analysis dt::before { content: ''; display: inline-block; width: 20px; border-top: 3px solid; margin-right: 8px; vertical-align: middle; }
+.thermal-analysis .insulation dt::before { border-top-style: dashed; }
+.thermal-analysis .shell dt::before { border-top-style: dotted; }
+.thermal-analysis .figure-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.thermal-analysis .figure-options span { padding-inline: 0; }
+@media (max-width: 400px) {
+  .thermal-analysis .figure-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thermal-analysis dl { font-size: .875rem; }
+}
+
+.planned-checks { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.planned-checks h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+.planned-checks dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 24px;
+  margin-top: 24px;
+  color: var(--body);
+  line-height: 1.65;
+}
+.planned-checks dt { font-weight: 600; margin-bottom: 6px; }
